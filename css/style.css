@@ -525,13 +525,12 @@ body.party .grad { background: linear-gradient(90deg, #ff7b9c, #ffab70, #ffd43b,
 .foot-links a:hover { color: var(--py-yellow); }
 @media (max-width: 600px) { .soc-ico { display: none; } }
 
-/* about action buttons */
-.about-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0 0; }
-.a-btn { display: inline-flex; align-items: center; gap: 9px; font-family: var(--mono); font-size: 13.5px; font-weight: 700; padding: 11px 18px; border-radius: 12px; border: 1px solid var(--line-2); background: var(--panel); color: var(--text); transition: .2s; }
-.a-btn svg { width: 17px; height: 17px; }
-.a-btn:hover { border-color: var(--py-blue); background: rgba(75,139,190,.1); transform: translateY(-2px); }
-.a-btn.a-resume { background: var(--py-yellow); color: #14110a; border-color: var(--py-yellow); box-shadow: 0 8px 24px rgba(255,212,59,.18); }
-.a-btn.a-resume:hover { background: var(--py-yellow); box-shadow: 0 0 0 4px rgba(255,212,59,.18), 0 12px 30px rgba(255,212,59,.25); }
-.about-grid-tight { margin-top: 32px; }
-.resume-link { margin-top: 14px; }
-@media (max-width: 600px) { .a-btn { flex: 1 1 0; justify-content: center; padding: 11px 8px; font-size: 12.5px; gap: 6px; } .a-btn.a-resume { flex-basis: 100%; } }
+
+/* small quick links under the game */
+.quick-links { display: flex; justify-content: flex-end; gap: 6px; margin: 0 0 10px auto; max-width: 520px; }
+.q-btn { display: inline-flex; align-items: center; justify-content: center; gap: 5px; height: 26px; min-width: 26px; padding: 0 7px; border-radius: 7px; border: 1px solid var(--line-2); background: var(--panel); color: var(--muted); font-family: var(--mono); font-size: 11px; font-weight: 700; transition: .2s; }
+.q-btn svg { width: 13px; height: 13px; }
+.q-btn:hover { color: var(--py-yellow); border-color: var(--py-yellow); transform: translateY(-1px); }
+.q-btn.q-resume { color: var(--py-yellow); border-color: rgba(255,212,59,.4); }
+.q-btn.q-resume:hover { background: rgba(255,212,59,.1); }
+@media (max-width: 960px) { .quick-links { margin-right: auto; } }
