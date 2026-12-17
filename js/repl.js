@@ -27,6 +27,7 @@
   <span class="t-b">projects()</span>      things I've built
   <span class="t-b">education()</span>     where I study
   <span class="t-b">contact()</span>       how to reach me
+  <span class="t-b">resume()</span>        download my resume (PDF)
   <span class="t-b">hire()</span>          the best command
   <span class="t-b">play()</span>          launch snake.py
   <span class="t-b">goto("projects")</span> jump to a section
@@ -99,7 +100,12 @@ If the implementation is hard to explain, it's a bad idea.
     "ls": () => `about.py  skills.py  projects/  journey.md  snake.py  contact.py`,
     "pwd": () => `/home/yashraj/portfolio`,
     "sudo hire yashraj": () => commands["hire()"](),
-    "resume()": () => `<span class="t-dim">Ask for my resume via contact(). I'll send the latest version.</span>`,
+    "resume()": () => {
+      const a = document.createElement("a");
+      a.href = "assets/Yashraj_Kumbhar_Resume.pdf"; a.download = "Yashraj_Kumbhar_Resume.pdf";
+      document.body.appendChild(a); a.click(); a.remove();
+      return `<span class="t-ok">⬇ downloading Yashraj_Kumbhar_Resume.pdf …</span>\n<span class="t-dim">didn't start? <a href="assets/Yashraj_Kumbhar_Resume.pdf" download>click here</a></span>`;
+    },
   };
   const aliases = { help: "help()", about: "about()", skills: "skills()", projects: "projects()", education: "education()", contact: "contact()", hire: "hire()", play: "play()", exit: "exit()", quit: "quit()", resume: "resume()" };
 

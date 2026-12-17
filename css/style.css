@@ -519,12 +519,19 @@ body.party .grad { background: linear-gradient(90deg, #ff7b9c, #ffab70, #ffd43b,
 .soc-ico { width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid var(--line-2); border-radius: 10px; color: var(--muted); background: var(--panel); transition: .2s; }
 .soc-ico svg { width: 17px; height: 17px; }
 .soc-ico:hover { color: var(--py-yellow); border-color: var(--py-yellow); transform: translateY(-2px); }
-.hero-social { display: flex; gap: 10px; flex-wrap: wrap; margin: -10px 0 22px; }
-.hero-social a { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 12.5px; color: var(--muted); padding: 7px 12px; border: 1px solid var(--line); border-radius: 10px; transition: .2s; }
-.hero-social a svg { width: 16px; height: 16px; }
-.hero-social a:hover { color: var(--text); border-color: var(--py-blue); background: rgba(75,139,190,.08); }
 .foot-links { display: flex; gap: 16px; }
 .foot-links a { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); transition: .2s; }
 .foot-links a svg { width: 14px; height: 14px; }
 .foot-links a:hover { color: var(--py-yellow); }
 @media (max-width: 600px) { .soc-ico { display: none; } }
+
+/* about action buttons */
+.about-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0 0; }
+.a-btn { display: inline-flex; align-items: center; gap: 9px; font-family: var(--mono); font-size: 13.5px; font-weight: 700; padding: 11px 18px; border-radius: 12px; border: 1px solid var(--line-2); background: var(--panel); color: var(--text); transition: .2s; }
+.a-btn svg { width: 17px; height: 17px; }
+.a-btn:hover { border-color: var(--py-blue); background: rgba(75,139,190,.1); transform: translateY(-2px); }
+.a-btn.a-resume { background: var(--py-yellow); color: #14110a; border-color: var(--py-yellow); box-shadow: 0 8px 24px rgba(255,212,59,.18); }
+.a-btn.a-resume:hover { background: var(--py-yellow); box-shadow: 0 0 0 4px rgba(255,212,59,.18), 0 12px 30px rgba(255,212,59,.25); }
+.about-grid-tight { margin-top: 32px; }
+.resume-link { margin-top: 14px; }
+@media (max-width: 600px) { .a-btn { flex: 1 1 0; justify-content: center; padding: 11px 8px; font-size: 12.5px; gap: 6px; } .a-btn.a-resume { flex-basis: 100%; } }
