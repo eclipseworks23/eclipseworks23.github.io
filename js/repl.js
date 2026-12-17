@@ -33,12 +33,12 @@
   <span class="t-b">goto("projects")</span> jump to a section
   <span class="t-b">import this</span>     zen
   <span class="t-b">clear</span>           clear the screen
-<span class="t-dim"># also does basic math: 2**10, (7.6/10)*100 …</span>`,
+<span class="t-dim"># also does basic math: 2**10, (34/34)*100 …</span>`,
 
     "whoami": () => `<span class="t-ok">yashraj</span> — Python backend & full-stack developer · Mumbai, India`,
 
     "about()": () => `<span class="t-dim">"""</span>
-Final-year IT engineering student (Univ. of Mumbai, 2027 · CGPA 7.6).
+Final-year IT engineering student (Univ. of Mumbai, 2027).
 Python backend first and full-stack when needed. I built a face-recognition
 attendance system that marks a whole classroom from one photo.
 Currently: learning Python full-stack + AI dev, building Capsule.
@@ -62,7 +62,7 @@ Open to relocation.
   name=<span class="t-ok">"B.E. Information Technology"</span>,
   college=<span class="t-ok">"Indala College of Engineering"</span>,
   university=<span class="t-ok">"University of Mumbai"</span>,
-  graduating=<span class="t-b">2027</span>, cgpa=<span class="t-b">7.6</span>,
+  graduating=<span class="t-b">2027</span>,
 )`,
 
     "contact()": () => {
