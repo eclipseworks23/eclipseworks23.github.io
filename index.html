@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yashraj Kumbhar — Python Developer</title>
+  <meta name="description" content="Yashraj Kumbhar — Python backend & full-stack developer. Flask, Next.js, OpenCV. Projects, skills and contact." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230b0f14'/><rect x='5' y='13' width='7' height='7' rx='2' fill='%234B8BBE'/><rect x='12' y='13' width='7' height='7' rx='2' fill='%236fa0c9'/><rect x='19' y='13' width='8' height='7' rx='2' fill='%23FFD43B'/></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ============ BOOT SEQUENCE ============ -->
+  <div id="boot" aria-hidden="true">
+    <div class="boot-term">
+      <div class="boot-lines" id="bootLines"></div>
+      <div class="boot-skip">press any key to skip</div>
+    </div>
+  </div>
+
+  <!-- cursor snake + toasts -->
+  <canvas id="cursorSnake" aria-hidden="true"></canvas>
+  <div id="toasts" aria-live="polite"></div>
+
+  <!-- scroll progress snake -->
+  <div class="progress-rail" aria-hidden="true">
+    <div class="progress-snake" id="progressSnake"><span class="progress-head"></span></div>
+  </div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <a href="#top" class="logo" aria-label="Home">
+      <span class="logo-snake"><i></i><i></i><i></i></span>
+      <span>yashraj<span class="dim">.py</span></span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#about"><span class="num">01</span>__init__</a>
+      <a href="#skills"><span class="num">02</span>skills</a>
+      <a href="#projects"><span class="num">03</span>projects</a>
+      <a href="#journey"><span class="num">04</span>journey</a>
+      <a href="#repl"><span class="num">05</span>repl</a>
+      <a href="#contact"><span class="num">06</span>contact()</a>
+    </nav>
+    <div class="nav-hud">
+      <a class="soc-ico" href="https://github.com/eclipseworks23" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg></a>
+      <a class="soc-ico" href="https://linkedin.com/in/yashrajkumbhar0910" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
+      <button class="xp" id="xpBtn" title="Achievements">
+        <span class="xp-label">XP</span><span id="xpVal">0</span>
+        <span class="xp-bar"><span id="xpFill"></span></span>
+      </button>
+      <button class="burger" id="burger" aria-label="Menu"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <!-- achievements panel -->
+  <aside class="ach-panel" id="achPanel" aria-label="Achievements">
+    <div class="ach-head">
+      <span>achievements.json</span>
+      <button id="achClose" aria-label="Close">×</button>
+    </div>
+    <ul id="achList"></ul>
+  </aside>
+
+  <main id="top">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="hero-left">
+        <div class="tag reveal"><span class="pulse"></span> open to SDE / full-stack roles · 2027</div>
+        <p class="hero-comment reveal"># Hello, World! I'm</p>
+        <h1 class="hero-name reveal" id="heroName" data-text="Yashraj Kumbhar">Yashraj<br /><span class="grad">Kumbhar</span></h1>
+        <p class="hero-role reveal">
+          <span class="kw">return</span> <span class="str">"<span id="typed"></span><span class="caret">|</span>"</span>
+        </p>
+        <p class="hero-sub reveal">
+          Final-year IT engineer from Mumbai who likes his backends in <b>Python</b>, his faces in <b>512 dimensions</b>,
+          and his tests <b>passing</b>. I build things like Flask APIs, computer vision pipelines and full-stack web apps.
+        </p>
+        <div class="hero-cta reveal">
+          <a href="#projects" class="btn btn-primary"><span>▶</span> view_projects()</a>
+          <button class="btn btn-ghost" id="playBtnHero"><span>🐍</span> play snake</button>
+        </div>
+        <div class="hero-social reveal">
+          <a href="https://github.com/eclipseworks23" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg><span>github.com/eclipseworks23</span></a>
+          <a href="https://linkedin.com/in/yashrajkumbhar0910" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg><span>linkedin.com/in/yashrajkumbhar0910</span></a>
+        </div>
+        <div class="hero-meta reveal">
+          <span>📍 Dombivli, Maharashtra</span>
+          <span>🎓 B.E. IT · Univ. of Mumbai</span>
+          <span>✈️ open to relocation</span>
+        </div>
+      </div>
+
+      <!-- GAME WINDOW -->
+      <div class="hero-right reveal">
+        <div class="window game-window" id="gameWindow">
+          <div class="win-bar">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="win-title">snake.py — collect my skills</span>
+            <span class="win-actions">
+              <button id="muteBtn" title="Sound">🔊</button>
+            </span>
+          </div>
+          <div class="game-hud">
+            <div><span class="hud-k">score</span><span class="hud-v" id="score">0</span></div>
+            <div><span class="hud-k">best</span><span class="hud-v" id="best">0</span></div>
+            <div><span class="hud-k">len</span><span class="hud-v" id="len">3</span></div>
+            <div class="hud-next"><span class="hud-k">next</span><span class="hud-v" id="nextFood">Python</span></div>
+          </div>
+          <div class="game-stage" id="gameStage">
+            <canvas id="game" width="480" height="480"></canvas>
+            <div class="game-overlay" id="gameOverlay">
+              <div class="go-inner">
+                <div class="go-title" id="goTitle">&gt;&gt;&gt; snake.play()</div>
+                <div class="go-sub" id="goSub">Eat skills. Don't bite yourself.</div>
+                <button class="btn btn-primary btn-sm" id="startBtn">▶ start</button>
+                <div class="go-keys">
+                  <span><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> / <kbd>WASD</kbd></span>
+                  <span><kbd>space</kbd> pause · swipe on mobile</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="inventory">
+            <span class="inv-label">inventory = [</span>
+            <div class="inv-items" id="inventory"></div>
+            <span class="inv-label">]</span>
+          </div>
+          <div class="dpad" id="dpad" aria-label="Game controls">
+            <button data-dir="up">▲</button>
+            <button data-dir="left">◀</button>
+            <button data-dir="down">▼</button>
+            <button data-dir="right">▶</button>
+          </div>
+        </div>
+      </div>
+
+      <a href="#about" class="scroll-hint" aria-label="Scroll down">
+        <span>scroll</span>
+        <span class="scroll-line"></span>
+      </a>
+    </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Python</span><b>●</b><span>Flask</span><b>●</b><span>REST APIs</span><b>●</b><span>OpenCV</span><b>●</b><span>FaceNet512</span><b>●</b><span>NumPy</span><b>●</b><span>Next.js</span><b>●</b><span>TypeScript</span><b>●</b><span>MongoDB</span><b>●</b><span>PostgreSQL</span><b>●</b><span>SQLite</span><b>●</b><span>GitHub Actions</span><b>●</b>
+        <span>Python</span><b>●</b><span>Flask</span><b>●</b><span>REST APIs</span><b>●</b><span>OpenCV</span><b>●</b><span>FaceNet512</span><b>●</b><span>NumPy</span><b>●</b><span>Next.js</span><b>●</b><span>TypeScript</span><b>●</b><span>MongoDB</span><b>●</b><span>PostgreSQL</span><b>●</b><span>SQLite</span><b>●</b><span>GitHub Actions</span><b>●</b>
+      </div>
+    </div>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section" id="about">
+      <div class="sec-head reveal">
+        <span class="sec-num">01</span>
+        <h2><span class="kw">class</span> <span class="cls">Yashraj</span>:</h2>
+        <span class="sec-line"></span>
+      </div>
+
+      <div class="about-grid">
+        <div class="window code-window reveal">
+          <div class="win-bar">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="win-title">about.py</span>
+            <span class="win-actions"><button class="run-btn" id="runAbout">▶ run</button></span>
+          </div>
+          <pre class="code" id="aboutCode"><code><span class="ln"></span><span class="kw">class</span> <span class="cls">Yashraj</span>(<span class="cls">Developer</span>):
+<span class="ln"></span>    <span class="str">"""Python backend dev who ships full-stack."""</span>
+<span class="ln"></span>
+<span class="ln"></span>    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="self">self</span>):
+<span class="ln"></span>        <span class="self">self</span>.name     = <span class="str">"Yashraj Kumbhar"</span>
+<span class="ln"></span>        <span class="self">self</span>.location = <span class="str">"Dombivli, Mumbai, IN"</span>
+<span class="ln"></span>        <span class="self">self</span>.degree   = <span class="str">"B.E. Information Technology"</span>
+<span class="ln"></span>        <span class="self">self</span>.graduates = <span class="num">2027</span>
+<span class="ln"></span>        <span class="self">self</span>.cgpa     = <span class="num">7.6</span>
+<span class="ln"></span>        <span class="self">self</span>.focus    = [<span class="str">"backend"</span>, <span class="str">"full-stack"</span>, <span class="str">"AI"</span>]
+<span class="ln"></span>        <span class="self">self</span>.learning = <span class="str">"Python full-stack &amp; AI dev"</span>
+<span class="ln"></span>        <span class="self">self</span>.relocate = <span class="kw">True</span>
+<span class="ln"></span>
+<span class="ln"></span>    <span class="kw">def</span> <span class="fn">philosophy</span>(<span class="self">self</span>):
+<span class="ln"></span>        <span class="kw">return</span> <span class="str">"tests pass, secrets stay secret"</span></code></pre>
+          <div class="code-out" id="aboutOut"></div>
+        </div>
+
+        <div class="about-side">
+          <p class="about-text reveal">
+            I'm a final-year <b>Information Technology</b> student at Indala College of Engineering (University of Mumbai)
+            looking for <b>software developer</b> and <b>full-stack</b> roles, especially Python backend work.
+          </p>
+          <p class="about-text reveal">
+            My major project turned a one-face-at-a-time desktop app into a web app that takes attendance for a
+            <b>whole classroom</b> from a single photo. Right now I'm building a privacy-first browser extension and going deeper into
+            <b>Python full-stack and AI</b>.
+          </p>
+          <div class="stats">
+            <div class="stat reveal" data-tilt><span class="stat-v" data-count="7.6" data-dec="1">0</span><span class="stat-k">CGPA</span></div>
+            <div class="stat reveal" data-tilt><span class="stat-v" data-count="34" data-suffix="/34">0</span><span class="stat-k">API checks passing</span></div>
+            <div class="stat reveal" data-tilt><span class="stat-v" data-count="43" data-suffix="/43">0</span><span class="stat-k">faces detected in tests</span></div>
+            <div class="stat reveal" data-tilt><span class="stat-v" data-count="24" data-suffix="+">0</span><span class="stat-k">faces / class photo</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SKILLS ============ -->
+    <section class="section" id="skills">
+      <div class="sec-head reveal">
+        <span class="sec-num">02</span>
+        <h2><span class="kw">from</span> stack <span class="kw">import</span> <span class="fn">*</span></h2>
+        <span class="sec-line"></span>
+      </div>
+      <p class="sec-sub reveal"># skills you've eaten in <a href="#top" class="link">snake.py</a> glow <span class="glow-sample">like this</span>. Collect 'em all.</p>
+
+      <div class="skills-grid" id="skillsGrid">
+        <!-- rendered by JS -->
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section class="section" id="projects">
+      <div class="sec-head reveal">
+        <span class="sec-num">03</span>
+        <h2><span class="kw">for</span> level <span class="kw">in</span> <span class="fn">projects</span>():</h2>
+        <span class="sec-line"></span>
+      </div>
+      <div class="filters reveal" id="filters">
+        <button class="chip active" data-filter="all">all</button>
+        <button class="chip" data-filter="python">python</button>
+        <button class="chip" data-filter="ai">ai / cv</button>
+        <button class="chip" data-filter="web">web</button>
+        <button class="chip" data-filter="db">database</button>
+      </div>
+
+      <div class="projects" id="projectList">
+
+        <article class="project reveal boss" data-tags="python ai web db" data-tilt>
+          <div class="p-glow"></div>
+          <div class="p-top">
+            <span class="p-level">LEVEL 01 · <span class="boss-tag">BOSS</span></span>
+            <span class="p-status done">● shipped</span>
+          </div>
+          <h3>Face-Recognition Attendance System</h3>
+          <p class="p-role">Major project · team of 4 · I built the web version</p>
+          <p class="p-desc">An open-source desktop app could recognise one face at a time. I turned it into a full-stack web app that takes attendance for a <b>whole classroom (24+ faces)</b> from a live camera or a single uploaded class photo.</p>
+          <div class="pipeline" aria-label="Face pipeline">
+            <span>YuNet detect</span><i>→</i><span>align</span><i>→</i><span>FaceNet512 batch</span><i>→</i><span>Hungarian match</span><i>→</i><span>✓ present</span>
+          </div>
+          <details class="p-more">
+            <summary><span class="kw">def</span> <span class="fn">details</span>() <span class="dim">— expand</span></summary>
+            <ul>
+              <li>Face pipeline: YuNet detection, landmark alignment, batched FaceNet512 embeddings, and one-to-one matching (Hungarian algorithm) with distance and margin thresholds, so no two faces get the same name.</li>
+              <li>Flask REST APIs and MongoDB data models for teacher and student logins (bcrypt), class sessions, manual corrections and Excel export.</li>
+              <li>Privacy by design: stores only face embeddings, never photos.</li>
+              <li>End-to-end API suite (<b>34/34</b> checks pass) and a detection test that found <b>43/43</b> faces in 9 group photos.</li>
+              <li>Wrote the project research paper for IJVRA.</li>
+            </ul>
+          </details>
+          <div class="p-tech"><span>Next.js</span><span>TypeScript</span><span>Tailwind</span><span>Flask</span><span>MongoDB Atlas</span><span>OpenCV</span><span>FaceNet512</span></div>
+        </article>
+
+        <article class="project reveal" data-tags="web" data-tilt>
+          <div class="p-glow"></div>
+          <div class="p-top">
+            <span class="p-level">LEVEL 02</span>
+            <span class="p-status wip">◐ loading… v0.1</span>
+          </div>
+          <h3>Capsule: AI Chat Context Extension</h3>
+          <p class="p-role">Chromium extension · Manifest V3</p>
+          <p class="p-desc">Packs an AI chat into a <b>secret-free summary</b> so you can carry the work from one assistant to another. The v0.1 foundation is done and chat capture is in progress.</p>
+          <div class="milestones">
+            <span class="ms done">✓ v0.1 foundation</span><i></i><span class="ms now">⟳ chat capture</span><i></i><span class="ms todo">○ summary export</span>
+          </div>
+          <details class="p-more">
+            <summary><span class="kw">def</span> <span class="fn">details</span>() <span class="dim">— expand</span></summary>
+            <ul>
+              <li>Security built in: access to two sites only, strict CSP, Zod validation on every message, lint rules banning <code>eval</code>.</li>
+              <li>Vitest unit tests and a GitHub Actions CI pipeline that runs type checks, lint, tests, npm audit and a build on every push.</li>
+            </ul>
+          </details>
+          <div class="p-tech"><span>TypeScript</span><span>React</span><span>WXT</span><span>Zod</span><span>Vitest</span><span>GitHub Actions</span></div>
+        </article>
+
+        <article class="project reveal" data-tags="python web db" data-tilt>
+          <div class="p-glow"></div>
+          <div class="p-top">
+            <span class="p-level">LEVEL 03</span>
+            <span class="p-status done">● shipped</span>
+          </div>
+          <h3>Smart Water Tank Dashboard</h3>
+          <p class="p-role">IoT · Flask backend · hardware</p>
+          <p class="p-desc">A Flask + SQLite REST API that takes <b>ESP32 sensor readings every 2 s</b> and runs a pump in 3 modes. It has a live Chart.js dashboard, an event log and API-key checks.</p>
+          <div class="tank" aria-hidden="true"><div class="tank-water"><span class="wave"></span></div><span class="tank-label">water_level: <b id="tankVal">68</b>%</span></div>
+          <div class="p-tech"><span>Python</span><span>Flask</span><span>SQLite</span><span>Chart.js</span><span>ESP32 (C++)</span></div>
+        </article>
+
+        <article class="project reveal" data-tags="db" data-tilt>
+          <div class="p-glow"></div>
+          <div class="p-top">
+            <span class="p-level">LEVEL 04</span>
+            <span class="p-status done">● shipped</span>
+          </div>
+          <h3>Library Management Database</h3>
+          <p class="p-role">PostgreSQL · schema design</p>
+          <p class="p-desc">A 4-table schema with keys and constraints, plus <b>20 queries</b> that use joins, subqueries, window functions, views and transactions.</p>
+          <pre class="sql"><span class="kw">SELECT</span> title, <span class="fn">RANK</span>() <span class="kw">OVER</span> (
+  <span class="kw">ORDER BY</span> <span class="fn">COUNT</span>(loan_id) <span class="kw">DESC</span>)
+<span class="kw">FROM</span> books <span class="kw">JOIN</span> loans <span class="kw">USING</span>(book_id)
+<span class="kw">GROUP BY</span> title;</pre>
+          <div class="p-tech"><span>PostgreSQL</span><span>SQL</span><span>Window functions</span></div>
+        </article>
+
+      </div>
+      <div class="more-github reveal">
+        <a href="https://github.com/eclipseworks23" target="_blank" rel="noopener" class="link">→ git log --all @ github.com/eclipseworks23</a>
+      </div>
+    </section>
+
+    <!-- ============ JOURNEY ============ -->
+    <section class="section" id="journey">
+      <div class="sec-head reveal">
+        <span class="sec-num">04</span>
+        <h2><span class="kw">while</span> <span class="kw">True</span>: <span class="fn">learn</span>()</h2>
+        <span class="sec-line"></span>
+      </div>
+
+      <div class="timeline" id="timeline">
+        <svg class="tl-path" preserveAspectRatio="none" aria-hidden="true"><path id="tlPath" /></svg>
+        <div class="tl-item reveal">
+          <div class="tl-dot"></div>
+          <div class="tl-card">
+            <span class="tl-when">2023 → 2027</span>
+            <h3>B.E. Information Technology</h3>
+            <p class="dim">Indala College of Engineering · University of Mumbai · CGPA 7.6</p>
+            <div class="p-tech"><span>DSA</span><span>OOP</span><span>Operating Systems</span><span>DBMS</span><span>Computer Networks</span></div>
+          </div>
+        </div>
+        <div class="tl-item reveal">
+          <div class="tl-dot"></div>
+          <div class="tl-card">
+            <span class="tl-when">major project</span>
+            <h3>Shipped a CV system that sees a whole class</h3>
+            <p class="dim">Built the face pipeline, the APIs and the tests, then wrote the research paper for IJVRA.</p>
+          </div>
+        </div>
+        <div class="tl-item reveal">
+          <div class="tl-dot"></div>
+          <div class="tl-card">
+            <span class="tl-when">now</span>
+            <h3>Building Capsule + leveling up</h3>
+            <p class="dim">Learning Python full-stack &amp; AI development and shipping a security-first browser extension.</p>
+          </div>
+        </div>
+        <div class="tl-item reveal">
+          <div class="tl-dot next"></div>
+          <div class="tl-card ghost">
+            <span class="tl-when">next()</span>
+            <h3>Your team? 👀</h3>
+            <p class="dim">Looking for SDE / full-stack roles with a Python backend focus. <a href="#contact" class="link">Let's talk →</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ REPL ============ -->
+    <section class="section" id="repl">
+      <div class="sec-head reveal">
+        <span class="sec-num">05</span>
+        <h2><span class="fn">python3</span> -i yashraj.py</h2>
+        <span class="sec-line"></span>
+      </div>
+      <p class="sec-sub reveal"># an interactive shell. type <code>help()</code> to see the commands. tab autocompletes, ↑ recalls.</p>
+
+      <div class="window term-window reveal" id="term">
+        <div class="win-bar">
+          <span class="dots"><i></i><i></i><i></i></span>
+          <span class="win-title">yashraj@portfolio: ~ — python3</span>
+          <span class="win-actions"></span>
+        </div>
+        <div class="term-body" id="termBody">
+          <div id="termOut"></div>
+          <div class="term-line">
+            <span class="prompt">&gt;&gt;&gt;</span>
+            <input id="termIn" type="text" autocomplete="off" spellcheck="false" aria-label="Python REPL input" />
+          </div>
+        </div>
+        <div class="term-suggest" id="termSuggest">
+          <button>help()</button><button>about()</button><button>skills()</button><button>projects()</button><button>hire()</button><button>play()</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section contact" id="contact">
+      <div class="sec-head reveal">
+        <span class="sec-num">06</span>
+        <h2><span class="kw">def</span> <span class="fn">contact</span>():</h2>
+        <span class="sec-line"></span>
+      </div>
+
+      <div class="contact-wrap">
+        <h3 class="contact-big reveal">Let's build something<br /><span class="grad">that doesn't crash.</span></h3>
+        <p class="sec-sub reveal">My inbox is open: roles, internships, collabs, or just to talk Python.</p>
+
+        <div class="contact-grid">
+          <button class="c-card reveal" id="copyEmail" data-tilt>
+            <span class="c-k">email</span>
+            <span class="c-v">yashrajk0910@gmail.com</span>
+            <span class="c-a" id="copyLabel">click to copy ⧉</span>
+          </button>
+          <a class="c-card reveal" href="https://linkedin.com/in/yashrajkumbhar0910" target="_blank" rel="noopener" data-tilt>
+            <span class="c-k">linkedin</span>
+            <span class="c-v">in/yashrajkumbhar0910</span>
+            <span class="c-a">connect ↗</span>
+          </a>
+          <a class="c-card reveal" href="https://github.com/eclipseworks23" target="_blank" rel="noopener" data-tilt>
+            <span class="c-k">github</span>
+            <span class="c-v">@eclipseworks23</span>
+            <span class="c-a">git clone ↗</span>
+          </a>
+        </div>
+        <a href="mailto:yashrajk0910@gmail.com?subject=Hey%20Yashraj%20%E2%80%94%20let's%20talk" class="btn btn-primary btn-lg reveal">✉ send_mail(to="yashraj")</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span><span class="kw">if</span> __name__ == <span class="str">"__main__"</span>: <span class="fn">main</span>()</span>
+    <span class="dim">© <span id="year"></span> Yashraj Kumbhar</span>
+    <span class="foot-links"><a href="https://github.com/eclipseworks23" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg> GitHub</a><a href="https://linkedin.com/in/yashrajkumbhar0910" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg> LinkedIn</a></span>
+    <span class="dim hint">psst… try ↑↑↓↓←→←→BA</span>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/fx.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/repl.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
